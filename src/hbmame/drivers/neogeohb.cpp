@@ -471,7 +471,7 @@ YEAR COMPANY                          TITLE
 
 *********************************************************************************************************/
 
-#include "includes/neogeo.h"
+#include "neogeo.h"
 
 
 // 054 : Crossed Swords 2
@@ -2831,11 +2831,11 @@ ROM_START( sgz ) // demo
 ROM_END
 
 
-// 540: Shadow of the Beast (beta-0.2.7) port by Bendk97
+// 540: Shadow of the Beast (v1.0.0) port by Bendk97
 // Cheat menu: At the title screen press one at a time: B C D C B
 ROM_START( sotbn )
 	ROM_REGION( 0x500000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "540.p1", 0x000000, 0x100000, CRC(747a756b) SHA1(13bd74addd3b4f1472b32b96dfb41116fca7344f) )
+	ROM_LOAD16_WORD_SWAP( "540.p1", 0x000000, 0x100000, CRC(19ae6102) SHA1(ee6b8420cb44593c55b910cdfb59d362a92d1e29) )
 	ROM_LOAD16_WORD_SWAP( "540.p2", 0x100000, 0x400000, CRC(2e7a9d52) SHA1(65fdf1545f2d0f6a13dd33299754831957251235) )
 
 	NEO_SFIX_128K( "540.s1", CRC(195de445) SHA1(e56db25d0d8367d64db949585a513f48f97dd6e7) )
@@ -3163,17 +3163,17 @@ ROM_START( asteborg )
 ROM_END
 
 
-// 557: Mystic Riders (beta-0.5.1) port by Bendk97
+// 557: Mystic Riders (v1.0.3) port by Bendk97
 ROM_START( mysticrin )
 	ROM_REGION( 0x400000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "557.p1", 0, 0x400000, CRC(ebc7c91b) SHA1(fe916118da23ce15036f94d7e6d26eab1eefa21a) )
+	ROM_LOAD16_WORD_SWAP( "557.p1", 0, 0x400000, CRC(0c965251) SHA1(a6d5953534dfc92393a31fad25ebe822b70e4425) )
 
-	NEO_SFIX_128K( "557.s1", CRC(b934a36e) SHA1(f4fe328532a8c5968b3dbcc121b1333d883378f6) )
+	NEO_SFIX_128K( "557.s1", CRC(1bca4bb0) SHA1(eacdbcbc360a73b9d36570e865840be6a1347704) )
 
 	NEO_BIOS_AUDIO_128K( "557.m1", CRC(aebdef47) SHA1(9bcb5b7b6baefefcd96abc1547a575d036f01510) )
 
 	ROM_REGION( 0x1000000, "ymsnd:adpcma", 0 )
-	ROM_LOAD( "557.v1", 0, 0x1000000, CRC(78495cab) SHA1(044dca2cab89f61ed4b4f8216e1166f3e07b0c1a) )
+	ROM_LOAD( "557.v1", 0, 0x1000000, CRC(0f3555ef) SHA1(99c496bef1f2e8b33fde74953fbec6a86913d98e) )
 
 	ROM_REGION( 0x400000, "sprites", 0 )
 	ROM_LOAD16_BYTE( "557.c1", 0, 0x200000, CRC(44059bfb) SHA1(5d3c50a2190973e6cf21c07fda779d103158d0e6) )
@@ -3266,12 +3266,12 @@ ROM_START( tmntn )
 ROM_END
 
 
-// 562: Caveman Ninja (beta-0.1.7) port by Bendk97
+// 562: Caveman Ninja (v1.0.1) port by Bendk97
 ROM_START( cninjan )
 	ROM_REGION( 0x200000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "562.p1", 0, 0x200000, CRC(7c761dcb) SHA1(12271c334239467313756211e6e72a31a4d32aae) )
+	ROM_LOAD16_WORD_SWAP( "562.p1", 0, 0x200000, CRC(5c9bbfa1) SHA1(013c7aff18f338a5346f20bf9c317be2628ba3e5) )
 
-	NEO_SFIX_128K( "562.s1", CRC(ceee8ba9) SHA1(d159a442db65c21dbda96f53534fa984fb82f405) )
+	NEO_SFIX_128K( "562.s1", CRC(6295cc2d) SHA1(84776f9b42cbb5004df0d433bd2c3afc6ad4ddbe) )
 
 	NEO_BIOS_AUDIO_128K( "562.m1", CRC(1259e2bb) SHA1(dc08bf6ad8523e15964739af95099e3da3cb4f01) )
 
@@ -3286,10 +3286,10 @@ ROM_START( cninjan )
 ROM_END
 
 
-// 563: Tumble Pop (beta-0.2.0) port by Bendk97
+// 563: Tumble Pop (v1.0.0) port by Bendk97
 ROM_START( tumblepn )
 	ROM_REGION( 0x100000, "maincpu", 0 )
-	ROM_LOAD16_WORD_SWAP( "563.p1", 0, 0x100000, CRC(1d7474bc) SHA1(e9b76703b8766828cdfcdd109fba9fd37150ac05) )
+	ROM_LOAD16_WORD_SWAP( "563.p1", 0, 0x100000, CRC(26b84055) SHA1(b461a90593772c4dc504eb7b134ce89d14571ea8) )
 
 	NEO_SFIX_128K( "563.s1", CRC(734125e0) SHA1(a51758b1403e3caa8d630e4f46de80ae2491b6d1) )
 
@@ -4582,7 +4582,7 @@ GAME( 2023, amazonn,      neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2021, cabaln,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Cabal (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2021, cabaln01,     cabaln,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Cabal (Neo-Geo port, sprite fix)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, cabaln02,     cabaln,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "pierpa86", "Cabal (Neo-Geo port, more sprite fixes)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, cninjan,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Caveman Ninja (Neo-Geo port, v0.1.7)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, cninjan,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Caveman Ninja (Neo-Geo port, v1.0.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2000, columnsn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Columns (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2000, columnsncd,   columnsn, neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Jeff Kurtz", "Columns (CD conversion)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, cosmogngn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Cosmo Gang the video (Neo-Geo port, v1.1.4)", MACHINE_SUPPORTS_SAVE )
@@ -4599,7 +4599,7 @@ GAME( 2025, inthuntn,     neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2025, karnovn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "iq_132", "Karnov (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, knightsn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Knights of the Round (Neo-Geo port, v1.1.2)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, kodn,         neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Teo Tormo", "King of Dragons, the (Neo-Geo port, beta 16)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, mysticrin,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Mystic Riders (Neo-Geo port, beta-0.5.1)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, mysticrin,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Mystic Riders (Neo-Geo port, v1.0.3)", MACHINE_SUPPORTS_SAVE )
 GAME( 2020, nblktiger,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "OzzyOuzo", "Neo Black Tiger", MACHINE_IS_INCOMPLETE | MACHINE_SUPPORTS_SAVE )
 GAME( 2026, outrunn,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Out Run (Neo-Geo port, v1.0.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, paprium,      neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Happy-Ferret", "Paprium Vertical Slice (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
@@ -4610,11 +4610,11 @@ GAME( 2026, rtypen,       neogeo,   neogeo,          neogeo,  neogeo_state, init
 GAME( 2026, shdancern,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Shadow Dancer (Neo-Geo port)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, smbn,         neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Sabino", "Super Mario Bros.", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, snowbrosn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Snow Bros (Neo-Geo port, v1.4.1)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, sotbn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Shadow of the Beast (Neo-Geo port, beta-0.2.7)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, sotbn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Shadow of the Beast (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssodan,       neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sword of Sodan (Neo-Geo port, beta-0.5)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, ssridersn,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Sunset Riders (Neo-Geo port, v1.1.1)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, tmntn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Arcade Perfect Ports", "Teenage Mutant Ninja Turtles (Neo-Geo port, v1.2)", MACHINE_SUPPORTS_SAVE )
-GAME( 2026, tumblepn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Tumble Pop (Neo-Geo port, beta-0.2.0)", MACHINE_SUPPORTS_SAVE )
+GAME( 2026, tumblepn,     neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Bendk97", "Tumble Pop (Neo-Geo port, v1.0.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, vendettan,    neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Arcade Perfect Ports", "Vendetta (Neo-Geo port, v1.0)", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, vssmbn,       smbn,     neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "Sabino", "VS. Super Mario Bros.", MACHINE_SUPPORTS_SAVE )
 GAME( 2026, wboyn,        neogeo,   neogeo,          neogeo,  neogeo_state, init_neogeo,   ROT0, "ShinobiZ", "Wonder Boy (Neo-Geo port, v1.0)", MACHINE_SUPPORTS_SAVE )
