@@ -69,7 +69,7 @@
 
 ****************************************************************************/
 
-#include "neogeo.h"
+#include "includes/neogeo.h"
 #include "unzip.h"
 #include "softlist_dev.h"
 #include "neogeo.lh"
@@ -155,26 +155,104 @@ void neogeo_state::neogeo_acknowledge_interrupt( uint16_t  data )
 	update_interrupts();
 }
 
+namespace {
+
+// KOF2001系（kof2001 / kof2001h / kof2001n）で同一フレーム・同一スキャンライン（vpos）の
+// ラスタ割り込み（IRQ2）が連続発生する許容上限回数
+constexpr uint32_t KOF2001_SAME_VPOS_LIMIT = 8;
+
+// KOF2001系セットかどうかを判定し、他ゲームへの影響を遮断する
+bool is_kof2001_set(const running_machine &machine)
+{
+	const char *const name = machine.system().name;
+	return (!std::strcmp(name, "kof2001"))
+		|| (!std::strcmp(name, "kof2001h"))
+		|| (!std::strcmp(name, "kof2001n"));
+}
+
+// neogeo.h を変更せず neogeo.cpp 内に閉じ込めるラスタ割り込みガード状態
+struct kof2001_raster_guard_state
+{
+	uint64_t last_frame = 0;        // 直前にIRQ2が発生したフレーム番号
+	int last_vpos = -1;             // 直前にIRQ2が発生したスキャンライン位置（vpos）
+	uint32_t same_vpos_streak = 0;  // 同一フレーム・同一vposでの連続発生回数
+	bool suppressed = false;        // 上限超過後にIRQ2ペンディングを抑制し続けるフラグ
+};
+
+kof2001_raster_guard_state &get_kof2001_raster_guard_state()
+{
+	static kof2001_raster_guard_state s_state;
+	return s_state;
+}
+
+// ソフトリセット時などにガード状態（連続カウントや抑制フラグ）を初期化する
+void kof2001_reset_raster_guard()
+{
+	get_kof2001_raster_guard_state() = kof2001_raster_guard_state{};
+}
+
+} // anonymous namespace
 
 TIMER_CALLBACK_MEMBER(neogeo_state::display_position_interrupt_callback)
 {
 	if (LOG_VIDEO_SYSTEM) logerror("--- Scanline @ %d,%d\n", m_screen->vpos(), m_screen->hpos());
 
+	// TODO: how is this really triggered?
 	if (m_display_position_interrupt_control & IRQ2CTRL_ENABLE)
 	{
 		if (LOG_VIDEO_SYSTEM) logerror("*** Scanline interrupt (IRQ2) ***  y: %02x  x: %02x\n", m_screen->vpos(), m_screen->hpos());
 		m_display_position_interrupt_pending = 1;
 
-		update_interrupts();
-	}
+		bool skip_update_interrupts = false;
 
+		if (is_kof2001_set(machine()))
+		{
+			auto &guard = get_kof2001_raster_guard_state();
+
+			// まだ抑制状態に入っていない場合のみ、同一フレーム・同一vposの連発を計測する
+			if (!guard.suppressed)
+			{
+				const uint64_t cur_frame = m_screen->frame_number();
+				const int cur_vpos = m_screen->vpos();
+
+				if ((cur_frame == guard.last_frame) && (cur_vpos == guard.last_vpos))
+				{
+					++guard.same_vpos_streak;
+
+					// 許容上限を超えたら、このリセット区間中は割り込み連発を抑制状態にする
+					if (guard.same_vpos_streak > KOF2001_SAME_VPOS_LIMIT)
+					{
+						guard.suppressed = true;
+					}
+				}
+				else
+				{
+					// フレームまたは走査線が変わったらカウントをリセットして新しい位置を記録する
+					guard.last_frame = cur_frame;
+					guard.last_vpos = cur_vpos;
+					guard.same_vpos_streak = 1;
+				}
+			}
+
+			// 抑制状態に入っている間はラスタ割り込みのペンディングを落とし、update_interrupts() も無効化する
+			if (guard.suppressed)
+			{
+				m_display_position_interrupt_pending = 0;
+				skip_update_interrupts = true;
+			}
+		}
+
+		if (!skip_update_interrupts)
+		{
+			update_interrupts();
+		}
+	}
 	if (m_display_position_interrupt_control & IRQ2CTRL_AUTOLOAD_REPEAT)
 	{
 		if (LOG_VIDEO_SYSTEM) logerror("AUTOLOAD_REPEAT ");
 		adjust_display_position_interrupt_timer();
 	}
 }
-
 
 TIMER_CALLBACK_MEMBER(neogeo_state::display_position_vblank_callback)
 {
@@ -689,10 +767,19 @@ void neogeo_state::machine_start()
 	machine().save().register_postload(save_prepost_delegate(FUNC(neogeo_state::neogeo_postload), this));
 
 	m_sprgen->set_screen(m_screen);
+	
+	if (is_kof2001_set(machine()))
+	{
+		auto *const wd = subdevice<watchdog_timer_device>("watchdog");
+		if (wd != nullptr)
+		{
+			wd->set_time(attotime::from_seconds(60));
+		}
+	}
+
 //	m_sprgen->set_sprite_region(m_region_sprites->base(), m_region_sprites->bytes());
 //	m_sprgen->set_fixed_regions(m_region_fixed->base(), m_region_fixed->bytes(), m_region_fixedbios);
 }
-
 
 
 /*************************************
@@ -701,8 +788,12 @@ void neogeo_state::machine_start()
  *
  *************************************/
 
+
 void neogeo_state::machine_reset()
 {
+	// リセット時に kof2001 の同一 vpos ガード状態を初期化
+	kof2001_reset_raster_guard();
+
 	/* reset system control registers */
 	for (offs_t offs = 0; offs < 8; offs++)
 		system_control_w(offs, 0);
