@@ -10,6 +10,7 @@ New Games
 - [cninjan]             Caveman Ninja (Neo-Geo port, v1.0.1)
 - [cybotsex]            Cyberbots EX (950420U, 2026-12-02)
 - [cybotsexj]           Cyberbots EX (950420J, 2026-12-02)
+- [dkong27]             Donkey Kong (Popeye)
 - [dstlkex]             Darkstalkers: The Night Warriors EX (940705U, 2026-12-04)
 - [dstlkexj]            Vampire: The Night Warriors EX (940705J, 2026-12-04)
 - [goldnmame]           Golden Poker (MAME tribute edition)
@@ -31,6 +32,7 @@ New Games
 Updated Games
 ---------------------------------
 - [csw2s02]             Crossed Swords 2 (Reconstructed Cartridge Music, v2)
+- [jetpac]              Jetpac (v1.1, 2026-12-07)
 - [knightsn]            Knights of the Round (Neo-Geo port, v1.1.2)
 - [lhpb]                Last Hope (Pink Bullets, hack, v1.4)
 - [mysticrin]           Mystic Riders (Neo-Geo port, v2.0.0)
