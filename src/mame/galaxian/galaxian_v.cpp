@@ -442,6 +442,15 @@ void galaxian_state::state_save_register()
 	save_item(NAME(m_sprites_base));
 	save_item(NAME(m_bullets_base));
 	save_item(NAME(m_gfxbank));
+	save_item(NAME(m_jumpbug_se00_use));
+	save_item(NAME(m_jumpbug_se01_use));
+	save_item(NAME(m_jumpbug_se02_use));
+	save_item(NAME(m_jumpbug_se03_use));
+	save_item(NAME(m_jumpbug_se04_use));
+	save_item(NAME(m_jumpbug_se04_common_volume));
+	save_item(NAME(m_jumpbug_se03_test));
+	save_item(NAME(m_jumpbug_se03_volume_step));
+	save_item(NAME(m_jumpbug_se04_volume_tenths));
 
 	save_item(NAME(m_stars_enabled));
 	save_item(NAME(m_star_rng_origin));

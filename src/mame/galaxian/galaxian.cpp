@@ -8053,6 +8053,13 @@ void galaxian_state::jumpbugbrf(machine_config &config)
 	m_maincpu->set_addrmap(AS_PROGRAM, &galaxian_state::jumpbugbrf_map);
 }
 
+static const char *const jumpbug_sample_names[] =
+{
+	"*jumpbug",
+	"0x7800", "0x6803", "0x6805", "0x6000a", "0x6001", "0x6000b",
+	nullptr
+};
+
 void galaxian_state::jumpbug(machine_config &config)
 {
 	jumpbugbrf(config);
@@ -8062,6 +8069,136 @@ void galaxian_state::jumpbug(machine_config &config)
 
 	// sound hardware
 	AY8910(config, m_ay8910[0], GALAXIAN_PIXEL_CLOCK/3/2/2).add_route(ALL_OUTPUTS, "speaker", 0.5); // matches PCB video - unconfirmed
+
+	SPEAKER(config, "mono").front_center();
+	SAMPLES(config, m_samples);
+	m_samples->set_channels(5);
+	m_samples->set_samples_names(jumpbug_sample_names);
+	m_samples->add_route(ALL_OUTPUTS, "mono", 0.3);
+}
+
+void galaxian_state::machine_reset()
+{
+	if (m_samples)
+	{
+		m_samples->stop_all();
+		m_samples->set_volume(3, 1.0F);
+		m_samples->set_volume(4, 1.0F);
+	}
+
+	m_jumpbug_se00_use = false;
+	m_jumpbug_se01_use = false;
+	m_jumpbug_se02_use = false;
+	m_jumpbug_se03_use = false;
+	m_jumpbug_se04_use = false;
+	m_jumpbug_se04_common_volume = false;
+	m_jumpbug_se03_test = 0;
+	m_jumpbug_se03_volume_step = 0;
+	m_jumpbug_se04_volume_tenths = 10;
+}
+
+void galaxian_state::jumpbug_se1_w(offs_t offset, uint8_t data)
+{
+	switch (offset)
+	{
+	case 0:
+		if (data && !m_jumpbug_se03_use)
+		{
+			m_jumpbug_se03_use = true;
+			m_jumpbug_se04_common_volume = false;
+			m_jumpbug_se03_volume_step = 0;
+			m_samples->start(3, 5);
+		}
+		else if (data)
+		{
+			m_jumpbug_se03_test = 0;
+		}
+		else
+		{
+			if (m_jumpbug_se03_test < 2)
+				++m_jumpbug_se03_test;
+			m_jumpbug_se03_use = false;
+
+			if (m_jumpbug_se03_test > 1 && m_jumpbug_se03_volume_step < 5)
+				++m_jumpbug_se03_volume_step;
+
+			if (m_jumpbug_se03_volume_step == 0)
+				m_jumpbug_se04_common_volume = true;
+			if (m_jumpbug_se03_volume_step == 2)
+				m_samples->set_frequency(4, 0x9000);
+			else if (m_jumpbug_se03_volume_step == 4)
+				m_samples->set_frequency(4, 0xa000);
+		}
+
+		m_samples->set_volume(3, 1.0F - (m_jumpbug_se03_volume_step * 0.2F));
+		break;
+
+	case 1:
+		if (data && !m_jumpbug_se04_use)
+		{
+			m_jumpbug_se04_use = true;
+			m_samples->start(4, 4);
+			m_jumpbug_se04_volume_tenths = m_jumpbug_se04_common_volume ? 8 : 10;
+			m_jumpbug_se04_common_volume = false;
+		}
+		else if (data)
+		{
+			--m_jumpbug_se04_volume_tenths;
+		}
+		else
+		{
+			m_jumpbug_se04_use = false;
+			if (m_jumpbug_se04_volume_tenths < 0)
+				m_jumpbug_se04_volume_tenths = 0;
+		}
+
+		m_samples->set_volume(4, m_jumpbug_se04_volume_tenths / 10.0F);
+		break;
+	}
+}
+
+void galaxian_state::jumpbug_se2_w(offs_t offset, uint8_t data)
+{
+	switch (offset)
+	{
+	case 0:
+		if (data && !m_jumpbug_se01_use)
+		{
+			m_jumpbug_se01_use = true;
+			m_samples->start(1, 1);
+		}
+		else if (!data)
+		{
+			m_jumpbug_se01_use = false;
+		}
+		break;
+
+	case 2:
+		if (data && !m_jumpbug_se02_use)
+		{
+			m_jumpbug_se02_use = true;
+			m_samples->start(2, 2);
+		}
+		else if (!data)
+		{
+			m_jumpbug_se02_use = false;
+		}
+		break;
+	}
+}
+
+void galaxian_state::jumpbug_engine_se_w(uint8_t data)
+{
+	if (data && data != 0xff && !m_jumpbug_se00_use)
+	{
+		m_jumpbug_se00_use = true;
+		m_samples->start(0, 0);
+		m_samples->set_frequency(0, 0x8000 + (data * 0x0180));
+	}
+	else if (data == 0xff)
+	{
+		m_jumpbug_se00_use = false;
+	}
 }
 
 
@@ -9295,6 +9432,24 @@ void zigzagb_state::init_zigzag()
 
 void galaxian_state::init_jumpbug()
 {
+	m_jumpbug_se00_use = false;
+	m_jumpbug_se01_use = false;
+	m_jumpbug_se02_use = false;
+	m_jumpbug_se03_use = false;
+	m_jumpbug_se04_use = false;
+	m_jumpbug_se04_common_volume = false;
+	m_jumpbug_se03_test = 0;
+	m_jumpbug_se03_volume_step = 0;
+	m_jumpbug_se04_volume_tenths = 10;
+
+	if (m_samples)
+	{
+		address_space &pgmspace = m_maincpu->space(AS_PROGRAM);
+		pgmspace.install_write_handler(0x6000, 0x6001, write8sm_delegate(*this, FUNC(galaxian_state::jumpbug_se1_w)));
+		pgmspace.install_write_handler(0x6803, 0x6805, write8sm_delegate(*this, FUNC(galaxian_state::jumpbug_se2_w)));
+		pgmspace.install_write_handler(0x7800, 0x7800, write8smo_delegate(*this, FUNC(galaxian_state::jumpbug_engine_se_w)));
+	}
+
 	// video extensions
 	common_init(&galaxian_state::scramble_draw_bullet, &galaxian_state::jumpbug_draw_background, &galaxian_state::jumpbug_extend_tile_info, &galaxian_state::jumpbug_extend_sprite_info);
 }

@@ -18,6 +18,7 @@
 #include "sound/ay8910.h"
 #include "sound/dac.h"
 #include "sound/digitalk.h"
+#include "sound/samples.h"
 #include "sound/sn76496.h"
 #include "sound/sp0250.h"
 
@@ -69,6 +70,7 @@ public:
 		: driver_device(mconfig, type, tag)
 		, m_maincpu(*this, "maincpu")
 		, m_audiocpu(*this, "audiocpu")
+		, m_samples(*this, "samples")
 		, m_ay8910(*this, "8910.%u", 0)
 		, m_ay8910_cclimber(*this, "cclimber_audio:aysnd")
 		, m_ppi8255(*this, "ppi8255_%u", 0)
@@ -136,6 +138,9 @@ public:
 	void turtles_ppi8255_0_w(offs_t offset, uint8_t data);
 	void turtles_ppi8255_1_w(offs_t offset, uint8_t data);
 	uint8_t jumpbug_protection_r(offs_t offset);
+	void jumpbug_se1_w(offs_t offset, uint8_t data);
+	void jumpbug_se2_w(offs_t offset, uint8_t data);
+	void jumpbug_engine_se_w(uint8_t data);
 	void checkman_sound_command_w(uint8_t data);
 	uint8_t checkmanj_protection_r();
 	uint8_t dingo_3000_r();
@@ -401,11 +406,13 @@ protected:
 	void turtles_map(address_map &map) ATTR_COLD;
 	void victoryc_map(address_map &map) ATTR_COLD;
 
+	virtual void machine_reset() override ATTR_COLD;
 	virtual void video_start() override ATTR_COLD;
 	virtual void sprites_clip(screen_device &screen, rectangle &cliprect);
 
 	required_device<cpu_device> m_maincpu;
 	optional_device<cpu_device> m_audiocpu;
+	optional_device<samples_device> m_samples;
 	optional_device_array<ay8910_device, 3> m_ay8910;
 	optional_device<ay8910_device> m_ay8910_cclimber;
 	optional_device_array<i8255_device, 3> m_ppi8255;
@@ -434,6 +441,15 @@ protected:
 	uint8_t m_x_scale = GALAXIAN_XSCALE;
 	uint8_t m_h0_start = GALAXIAN_H0START;
 	bool m_sfx_adjust = false;
+	bool m_jumpbug_se00_use = false;
+	bool m_jumpbug_se01_use = false;
+	bool m_jumpbug_se02_use = false;
+	bool m_jumpbug_se03_use = false;
+	bool m_jumpbug_se04_use = false;
+	bool m_jumpbug_se04_common_volume = false;
+	uint8_t m_jumpbug_se03_test = 0;
+	uint8_t m_jumpbug_se03_volume_step = 0;
+	int m_jumpbug_se04_volume_tenths = 10;
 
 	extend_tile_info_delegate m_extend_tile_info_ptr;
 	extend_sprite_info_delegate m_extend_sprite_info_ptr;
