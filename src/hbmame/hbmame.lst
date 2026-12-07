@@ -2059,6 +2059,8 @@ wbeast                                 // Bootleg of War-of-Bug
 gmultib
 gmultic
 smulti                                 // skeleton
+jumpbug                                //parent
+
 
 @source:gauntlet.cpp
 gaunt2                                 //parent
