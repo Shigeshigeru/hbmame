@@ -2065,9 +2065,10 @@ jumpbug                                //parent
 
 @source:gauntlet.cpp
 gaunt2                                 //parent
-gaunt2ls                               // Orange Elf - new levels
-gaunt2s                                // Speed Hack
-gaunt2f                                // graphics hack
+gaunt2s01                                // Speed Hack
+gaunt2s02                               // Orange Elf - new levels
+gaunt2s03                                // graphics hack
+gaunt2s04
 
 @source:ginganin.cpp
 ginganin                               //parent
@@ -4748,6 +4749,10 @@ srallyp                                // Kyle Hodgetts Sega Rally Pro Drivin
 @source:monaco.cpp
 monaco
 
+@source:moo.cpp
+bucky                                  //parent
+bucky01
+
 @source:mrdo.cpp
 mrdo                                   //parent
 mrdigdo				/* Justin Clark hack of Mr. Do! */
@@ -6438,6 +6443,7 @@ dti			// Duck Tales Intro
 dtia		// Duck Tales Intro
 dwi			/* DarkWing Duck Intro */
 dwia
+fantzonen
 ffeast		// Frog Feast
 ffeastd		// Frog Feast demo
 ffightn
@@ -6531,7 +6537,9 @@ poknightcd
 poknightfr
 polepos2n
 //prehislen    // stops after a few seconds
+psychosn
 pulirulan
+rastann
 rci
 rickdx
 robocopn
@@ -6603,6 +6611,7 @@ sd_kodn
 2020bb01
 androdun01
 androdun02
+androdun03
 aof01
 aof02
 aof03
@@ -6661,6 +6670,7 @@ irrmaze02
 jockeygp01
 joyjoy01
 joyjoy02
+joyjoy03
 kabukikl01
 kabukikl02
 kabukikl03
@@ -7575,28 +7585,26 @@ svcsplus19
 svcsplus20
 
 @source:ngwh.cpp
-whpb
-whpb2
-whpbh
-whpbho
-whpbho2
-whpeh
-whpeho
-whphez
-whpsp
-whpss
+whp01
+whp02
+whp03
+whp04
+whp05
+whp06
+whp07
+whp08
+whp09
+whp10
+whp11
+whp12
+whp13
+whp14
+whp15
 wh1bs
 wh2bs
 wh2ey
 wh2ja
 wh2jb
-whps01
-whps02
-whps03
-whps04
-whps05
-whps06
-whps07
 wh1s01
 wh1s02
 wh2s01
