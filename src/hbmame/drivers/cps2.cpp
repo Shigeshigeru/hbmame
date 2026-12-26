@@ -164,14 +164,7 @@ the decryption keys.
 
 *******************************************************************************/
 
-#include "emu.h"
 #include "cps2.h"
-#include "cpu/m68000/m68000.h"
-#include "cpu/z80/z80.h"
-#include "machine/eepromser.h"
-#include "sound/okim6295.h"
-#include "sound/qsound.h"
-#include "speaker.h"
 #include "ui/uimain.h"
 
 static const int fn1_groupA[8] = { 10, 4, 6, 7, 2, 13, 15, 14 };
@@ -826,13 +819,6 @@ void cps2_state::init_cps2crypt(u32 length)
  *
  *************************************/
 
-/* Maximum size of Q Sound Z80 region */
-#define QSOUND_SIZE 0x50000
-
-/* Maximum 680000 code size */
-#undef  CODE_SIZE
-#define CODE_SIZE   0x0400000
-
 u16 cps2_state::qsound_sharedram1_r(offs_t offset)
 {
 	return m_qsound_sharedram1[offset] | 0xff00;
@@ -1254,7 +1240,7 @@ void cps2_state::qsound_sub_map_common(address_map &map)
  *************************************/
 
 /* 4 players and 4 buttons */
-static INPUT_PORTS_START( cps2_4p4b )
+INPUT_PORTS_START( cps2_4p4b )
 	PORT_START("IN0")      /* (0x00) */
 	PORT_BIT( 0x0001, IP_ACTIVE_LOW, IPT_JOYSTICK_RIGHT ) PORT_8WAY PORT_PLAYER(1)
 	PORT_BIT( 0x0002, IP_ACTIVE_LOW, IPT_JOYSTICK_LEFT ) PORT_8WAY PORT_PLAYER(1)
@@ -1317,7 +1303,7 @@ static INPUT_PORTS_START( cps2_4p4b )
 INPUT_PORTS_END
 
 /* 4 players and 3 buttons */
-static INPUT_PORTS_START( cps2_4p3b )
+INPUT_PORTS_START( cps2_4p3b )
 	PORT_INCLUDE(cps2_4p4b)
 
 	PORT_MODIFY("IN0")
@@ -1330,7 +1316,7 @@ static INPUT_PORTS_START( cps2_4p3b )
 INPUT_PORTS_END
 
 /* 4 players and 2 buttons */
-static INPUT_PORTS_START( cps2_4p2b )
+INPUT_PORTS_START( cps2_4p2b )
 	PORT_INCLUDE(cps2_4p3b)
 
 	PORT_MODIFY("IN0")
@@ -1343,7 +1329,7 @@ static INPUT_PORTS_START( cps2_4p2b )
 INPUT_PORTS_END
 
 /* 3 players and 4 buttons */
-static INPUT_PORTS_START( cps2_3p4b )
+INPUT_PORTS_START( cps2_3p4b )
 	PORT_INCLUDE(cps2_4p4b)
 
 	PORT_MODIFY("IN1")
@@ -1355,7 +1341,7 @@ static INPUT_PORTS_START( cps2_3p4b )
 INPUT_PORTS_END
 
 /* 3 players and 3 buttons */
-static INPUT_PORTS_START( cps2_3p3b )
+INPUT_PORTS_START( cps2_3p3b )
 	PORT_INCLUDE(cps2_3p4b)
 
 	PORT_MODIFY("IN0")
@@ -1368,7 +1354,7 @@ INPUT_PORTS_END
 
 /* 3 players and 2 buttons */
 #ifdef UNUSED_DEFINITION
-static INPUT_PORTS_START( cps2_3p2b )
+INPUT_PORTS_START( cps2_3p2b )
 	PORT_INCLUDE(cps2_3p3b)
 
 	PORT_MODIFY("IN0")
@@ -1381,7 +1367,7 @@ INPUT_PORTS_END
 #endif
 
 /* 2 players and 4 buttons */
-static INPUT_PORTS_START( cps2_2p4b )
+INPUT_PORTS_START( cps2_2p4b )
 	PORT_INCLUDE(cps2_3p4b)
 
 	PORT_MODIFY("IN1")
@@ -1393,7 +1379,7 @@ static INPUT_PORTS_START( cps2_2p4b )
 INPUT_PORTS_END
 
 /* 2 players and 3 buttons */
-static INPUT_PORTS_START( cps2_2p3b )
+INPUT_PORTS_START( cps2_2p3b )
 	PORT_INCLUDE(cps2_2p4b)
 
 	PORT_MODIFY("IN0")
@@ -1401,7 +1387,7 @@ static INPUT_PORTS_START( cps2_2p3b )
 	PORT_BIT( 0x8000, IP_ACTIVE_LOW, IPT_UNUSED )           /* BUTTON4 PORT_PLAYER(2) */
 INPUT_PORTS_END
 
-static INPUT_PORTS_START( ecofghtr )
+INPUT_PORTS_START( ecofghtr )
 	PORT_INCLUDE(cps2_2p3b)
 
 	PORT_MODIFY("IN1")
@@ -1421,7 +1407,7 @@ INPUT_PORTS_END
 
 
 /* 2 players and 2 buttons */
-static INPUT_PORTS_START( cps2_2p2b )
+INPUT_PORTS_START( cps2_2p2b )
 	PORT_INCLUDE(cps2_2p3b)
 
 	PORT_MODIFY("IN0")
@@ -1430,7 +1416,7 @@ static INPUT_PORTS_START( cps2_2p2b )
 INPUT_PORTS_END
 
 /* 2 players and 1 button */
-static INPUT_PORTS_START( cps2_2p1b )
+INPUT_PORTS_START( cps2_2p1b )
 	PORT_INCLUDE(cps2_2p2b)
 
 	PORT_MODIFY("IN0")
@@ -1439,7 +1425,7 @@ static INPUT_PORTS_START( cps2_2p1b )
 INPUT_PORTS_END
 
 /* 2 players and 6 buttons (2 rows of 3 buttons) */
-static INPUT_PORTS_START( cps2_2p6b )
+INPUT_PORTS_START( cps2_2p6b )
 	PORT_INCLUDE(cps2_2p3b)
 
 	PORT_MODIFY("IN1")
@@ -1454,7 +1440,7 @@ static INPUT_PORTS_START( cps2_2p6b )
 INPUT_PORTS_END
 
 /* 2 players, 6 buttons, and 1 ticket dispenser (2 rows of 3 buttons) */
-static INPUT_PORTS_START( cps2_2p6bt )
+INPUT_PORTS_START( cps2_2p6bt )
 	PORT_INCLUDE(cps2_2p6b)
 
 	PORT_MODIFY("IN1")
@@ -1462,7 +1448,7 @@ static INPUT_PORTS_START( cps2_2p6bt )
 INPUT_PORTS_END
 
 /* 1 player and 4 buttons */
-static INPUT_PORTS_START( cps2_1p4b )
+INPUT_PORTS_START( cps2_1p4b )
 	PORT_INCLUDE(cps2_2p4b)
 
 	PORT_MODIFY("IN0")
@@ -1474,7 +1460,7 @@ static INPUT_PORTS_START( cps2_1p4b )
 INPUT_PORTS_END
 
 /* 1 player and 3 buttons */
-static INPUT_PORTS_START( cps2_1p3b )
+INPUT_PORTS_START( cps2_1p3b )
 	PORT_INCLUDE(cps2_1p4b)
 
 	PORT_MODIFY("IN0")
@@ -1482,7 +1468,7 @@ static INPUT_PORTS_START( cps2_1p3b )
 INPUT_PORTS_END
 
 /* 1 player and 2 buttons */
-static INPUT_PORTS_START( cps2_1p2b )
+INPUT_PORTS_START( cps2_1p2b )
 	PORT_INCLUDE(cps2_1p3b)
 
 	PORT_MODIFY("IN0")
@@ -1497,7 +1483,7 @@ INPUT_PORTS_END
  *************************************/
 
 /* According to the "test mode", buttons layout look like a 2 players 6 buttons machine where buttons have been removed */
-static INPUT_PORTS_START( cybots )
+INPUT_PORTS_START( cybots )
 	PORT_INCLUDE(cps2_2p6b)
 
 	PORT_MODIFY("IN1")
@@ -1512,7 +1498,7 @@ static INPUT_PORTS_START( cybots )
 INPUT_PORTS_END
 
 /* 2 players, no joysticks which are replaced with 4 buttons, no other buttons */
-static INPUT_PORTS_START( qndream )
+INPUT_PORTS_START( qndream )
 	PORT_INCLUDE(cps2_2p4b)
 
 	PORT_MODIFY("IN0")
@@ -1529,7 +1515,7 @@ static INPUT_PORTS_START( qndream )
 INPUT_PORTS_END
 
 /* 2 players and 1 button - either 2 8-way joysticks, 2 2-way joysticks, or 2 paddles */
-static INPUT_PORTS_START( pzloop2 )
+INPUT_PORTS_START( pzloop2 )
 	PORT_INCLUDE(cps2_2p1b)
 
 	PORT_START("PADDLE1")
@@ -1540,7 +1526,7 @@ static INPUT_PORTS_START( pzloop2 )
 INPUT_PORTS_END
 
 /* 1 player and 3 buttons, but 2 coins slots */
-static INPUT_PORTS_START( choko )
+INPUT_PORTS_START( choko )
 	PORT_INCLUDE(cps2_1p3b)
 
 	PORT_MODIFY("IN2")
@@ -12229,8 +12215,4 @@ GAME( 2001, progearjd,  progear,  dead_cps2,     cps2_2p3b, cps2_state, init_cps
 GAME( 2001, progearjbl, progear,  dead_cps2,     cps2_2p3b, cps2_state, init_cps2,     ROT0,   "bootleg", "Progear no Arashi (Japan 010117) (decrypted bootleg)",                                       MACHINE_SUPPORTS_SAVE ) // Not an actual phoenix set, but works as one
 GAME( 2001, pzloop2jd,  pzloop2,  dead_cps2,     pzloop2,   cps2_state, init_pzloop2,  ROT0,   "bootleg", "Puzz Loop 2 (Japan 010226 Phoenix Edition) (bootleg)",                                       MACHINE_SUPPORTS_SAVE )
 GAME( 2004, hsf2d,      hsf2,     dead_cps2,     cps2_2p6b, cps2_state, init_cps2,     ROT0,   "bootleg", "Hyper Street Fighter II: The Anniversary Edition (Asia 040202 Phoenix Edition) (bootleg)",   MACHINE_SUPPORTS_SAVE )
-// HBMAME
-#include "cps2mis.cpp"
-#include "cps2plus.cpp"
-#include "cps2t.cpp"
 

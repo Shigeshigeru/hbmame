@@ -9,18 +9,26 @@ New Games
 ---------------------------------
 - [daimakair01]         Daimakaimura (Old Man Full Disguise)
 - [daimakair02]         Daimakaimura (Old Man Slow-Shot)
-- [dlairn]              Dragon's Lair (Neo-Geo port, v0.2.1)
+- [dlairn]              Dragon's Lair (Neo-Geo port, v0.2.2)
 - [fixfelix]            Fix-it Felix Jr (Neo-Geo port, 2026-11-23)
-- [gianadem]            Great Giana Sisters Remake (demo)
+- [gianan]              Great Giana Sisters Remake (3-level demo)
+- [kurogane]            Kurogane 2092 demo (v0.1.2)
+- [nbajamn]             NBA Jam (Neo-Geo port, v0.2.3)
+- [pp2dx]               Pole Position II Deluxe (Neo-Geo port, v2.2.0)
 - [sd_sslamjam]         Street Slam, Jam Edition (v1.13)
+- [tondemo01]           Incredible Crisis
+- [transuni]            Transcendantal Universe demo (v1.0.1)
 - [xmvsfplus]           X-Men Vs. Street Fighter PLUS (Euro 961004, v1.5)
 
 
 Updated Games
 ---------------------------------
-- [another]             Another World (v0.12.5)
-- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.6)
+- [another]             Another World (v1.0.2)
+- [cosmogngn]           Cosmo Gang the video (Neo-Geo port, v1.2.1)
+- [gaidenn]             Ninja Gaiden/Shadow Warriors (Neo-Geo port, v1.0.7)
+- [mysticrin]           Mystic Riders (Neo-Geo port, v2.2.0)
 - [mk3trlgy]            Mortal Kombat Trilogy (Backport, 2026-12-20)
+- [outrunn]             Out Run (Neo-Geo port, v2.1.1)
 - [psychosn]            Psycho Soldier (Neo-Geo port, v1.0.2)
 - [rastann]             Rastan (Neo-Geo port, v1.0.9)
 - [sfa3max]             Street Fighter Alpha 3 MAX (060207U, Backport, 2026-12-20)
